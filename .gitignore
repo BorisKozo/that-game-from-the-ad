@@ -1,0 +1,8 @@
+# Godot editor binaries (downloaded, not project source)
+/tools/
+
+# Raw source images already copied into game/assets/
+/temp/
+
+# Local Claude Code settings
+.claude/settings.local.json
