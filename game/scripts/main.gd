@@ -65,6 +65,10 @@ func _spawn_item(rank: int, pos: Vector2) -> Node:
 	items_container.add_child(item)
 	item.setup(rank)
 	item.global_position = pos
+	# Tiny, imperceptible horizontal nudge so two items dropped at the exact
+	# same X don't land in a perfectly symmetric stack and bounce forever.
+	var bias_sign: float = 1.0 if randf() < 0.5 else -1.0
+	item.linear_velocity.x += bias_sign * 0.5
 	item.request_merge.connect(_on_item_merge_request)
 	return item
 
